@@ -20,7 +20,8 @@
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <p class="tagline">{{ site.tagline }}</p>
       {% include nav.html dir="" depth=0 %}
-    </nav>
+    </nav>  
+    <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
     <main class="main">
       {{ content }}
       <footer class="foot">© {{ site.time | date: "%Y" }} {{ site.title }}</footer>
