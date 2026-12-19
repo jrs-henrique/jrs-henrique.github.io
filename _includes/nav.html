@@ -1,0 +1,22 @@
+{%- include kids.html dir=include.dir depth=include.depth -%}
+{%- if kids.size > 0 -%}
+<ul>
+{%- for k in kids -%}
+  {%- assign kdir = k.path | remove: "index.md" -%}
+  {%- assign nd = include.depth | plus: 1 -%}
+  {%- assign klen = k.url | size -%}
+  {%- assign pre = page.url | slice: 0, klen -%}
+  {%- capture sub -%}{%- include nav.html dir=kdir depth=nd -%}{%- endcapture -%}
+  <li>
+  {%- if sub contains "<li" %}
+    <details{% if pre == k.url %} open{% endif %}>
+      <summary><a href="{{ k.url | relative_url }}"{% if page.url == k.url %} aria-current="page"{% endif %}>{{ k.title }}</a></summary>
+      {{ sub }}
+    </details>
+  {%- else %}
+    <a href="{{ k.url | relative_url }}"{% if page.url == k.url %} aria-current="page"{% endif %}>{{ k.title }}</a>
+  {%- endif %}
+  </li>
+{%- endfor -%}
+</ul>
+{%- endif -%}

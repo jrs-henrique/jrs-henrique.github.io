@@ -1,0 +1,23 @@
+{%- assign dir = include.dir -%}
+{%- assign dirlen = dir | size -%}
+{%- assign want = include.depth | plus: 2 -%}
+{%- assign keys = "" | split: "" -%}
+{%- for p in site.pages -%}
+  {%- if p.path contains "/index." -%}
+    {%- assign segs = p.path | split: "/" | size -%}
+    {%- if segs == want -%}
+      {%- assign head = p.path | slice: 0, dirlen -%}
+      {%- if head == dir -%}
+        {%- assign key = p.order | plus: 10000 | append: "" | append: p.title | downcase | append: "~" | append: p.path -%}
+        {%- assign keys = keys | push: key -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign keys = keys | sort -%}
+{%- assign kids = "" | split: "" -%}
+{%- for key in keys -%}
+  {%- assign kpath = key | split: "~" | last -%}
+  {%- assign kid = site.pages | where: "path", kpath | first -%}
+  {%- assign kids = kids | push: kid -%}
+{%- endfor -%}

@@ -1,0 +1,15 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ '/' | relative_url }}">Home</a>
+  {%- assign parts = page.url | split: "/" -%}
+  {%- assign acc = "" -%}
+  {%- for part in parts -%}
+    {%- if part != "" -%}
+      {%- assign acc = acc | append: "/" | append: part -%}
+      {%- assign full = acc | append: "/" -%}
+      {%- if full != page.url -%}
+        {%- assign found = site.pages | where: "url", full | first -%}
+        <span aria-hidden="true">/</span><a href="{{ full | relative_url }}">{{ found.title | default: part }}</a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</nav>

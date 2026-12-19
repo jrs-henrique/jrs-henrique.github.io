@@ -1,0 +1,14 @@
+{%- assign here_dir = page.path | remove: "index.md" -%}
+{%- assign here_depth = page.path | split: "/" | size | minus: 1 -%}
+{%- include kids.html dir=here_dir depth=here_depth -%}
+{%- if kids.size > 0 -%}
+<h2>In this section</h2>
+<ul class="children">
+{%- for k in kids %}
+  <li>
+    <a href="{{ k.url | relative_url }}">{{ k.title }}</a>
+    {%- if k.description %}<p>{{ k.description }}</p>{% endif %}
+  </li>
+{%- endfor %}
+</ul>
+{%- endif -%}

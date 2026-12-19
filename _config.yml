@@ -1,0 +1,28 @@
+title: José Henrique
+tagline: Physics, mathematics, computer engineering, books, languages and sport.
+description: Notes and projects by José Henrique, engineering student at École polytechnique and ITA.
+lang: en
+
+# https://USERNAME.github.io
+url: ""
+# leave empty if the repository is named USERNAME.github.io, otherwise "/REPOSITORY-NAME"
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+      order: 100
+
+exclude:
+  - README.md
+  - new.sh
+  - Gemfile
+  - Gemfile.lock
+  - vendor
