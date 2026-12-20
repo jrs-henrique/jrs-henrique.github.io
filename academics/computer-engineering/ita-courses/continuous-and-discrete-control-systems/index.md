@@ -15,6 +15,10 @@ order: 311
 2. Modern Control Engineering, K. Ogata, 5th ed.
 3. Feedback Systems: An Introduction for Scientists and Engineers, K. J. Åström and R. M. Murray, 2nd ed.
 
-## Notes
+## What is here
 
-What the course covered, what I found hard, what I would revisit.
+The course is a classical control sequence taught with MATLAB and Simulink: modelling with Laplace transforms, time-domain design (PI, PD, prefilters), root locus, Bode and Nyquist, and then digital implementation. I split the material into three parts:
+
+- **[Theory notes](theory/):** five short notes with the derivations I actually used, from first-order systems up to Nyquist.
+- **[Labs](labs/):** four Simulink/MATLAB labs (cruise control, line-following robot, speed servomotor, multicopter), each with the design, the code and the simulation results.
+- **[Problem sets](problem-sets/):** sets 4 to 9, with the derivation and the MATLAB function for each question.
