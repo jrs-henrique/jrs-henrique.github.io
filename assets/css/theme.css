@@ -1,0 +1,35 @@
+/* Light side: white, blue and green. Dark side: black and red. */
+.theme-toggle { position: fixed; top: 0.9rem; right: 1rem; z-index: 50; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.85rem 0.3rem 0.55rem; border: 1px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 600 0.8rem "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.02em; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,0.12); transition: box-shadow 0.2s, border-color 0.2s; }
+.theme-toggle:hover { border-color: var(--mark); box-shadow: 0 0 10px var(--mark); }
+.theme-toggle svg { display: block; }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --paper: #F5F9FD; --ink: #0F2740; --muted: #4A6580; --rule: #CCDFEE;
+  --soft: #E2EEF8; --panel: #E6F0F8; --hover: #D3E6F4; --link: #1565D8; --mark: #1FAE6B;
+}
+html[data-theme="light"] .theory blockquote.def { background: #DCEBFB; }
+html[data-theme="light"] .theory blockquote.result { background: #DBF2E6; }
+html[data-theme="light"] .theory blockquote.result > p:first-child strong:first-child { color: #12784A; }
+html[data-theme="light"] .codepage .result-box { background: #DBF2E6; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0A0A0B; --ink: #EDEBEB; --muted: #A39C9C; --rule: #2E2123;
+  --soft: #181314; --panel: #110D0E; --hover: #251A1C; --link: #FF5252; --mark: #E01B24;
+  --code-bg: #130C0D; --code-ink: #F0E6E6; --code-line: #33201F;
+  --t-com: #8C7A7A; --t-kw: #FF6B6B; --t-str: #F2B66B; --t-num: #FF9F7A; --t-fn: #FFA3A3; --t-op: #B8A8A8; --t-bi: #E6C07B;
+}
+html[data-theme="dark"] .theory blockquote.def { background: #2A1215; }
+html[data-theme="dark"] .theory blockquote.result { background: #2C2010; }
+html[data-theme="dark"] .theory blockquote.example { background: #1E1B17; }
+html[data-theme="dark"] .theory blockquote.warn { background: #34120F; }
+html[data-theme="dark"] .codepage .result-box { background: #2C2010; }
+html[data-theme="dark"] .qa { background: var(--soft); }
+html[data-theme="dark"] .bench { background: #050506; border: 1px solid #2A1517; border-top: 4px solid var(--mark); }
+html[data-theme="dark"] .chips li { border-color: #4A2326; }
+html[data-theme="dark"] p.file { background: #1E1214; }
+html[data-theme="dark"] .pdf-viewer { border-color: var(--rule); background: var(--soft); }
+html[data-theme="dark"] .pdf-actions a { background: var(--soft); border-color: var(--rule); }
+html[data-theme="dark"] figure img { background: #fff; }
+@media (max-width: 52rem) { .theme-toggle { top: 0.5rem; right: 0.5rem; } .theme-toggle span { display: none; } .theme-toggle { padding: 0.3rem; } }

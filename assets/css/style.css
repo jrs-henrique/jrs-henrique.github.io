@@ -232,31 +232,3 @@ p.file + div.highlighter-rouge pre.highlight { border-radius: 0 0 6px 6px; borde
 .pdf-actions a{padding:.4rem .9rem;border:1px solid #cfd6df;border-radius:6px;text-decoration:none;background:#fff}
 .pdf-actions a:hover{background:#eef2f7}
 .pdf-note{font-size:.85rem;color:#667}
-
-/* ---------- theme toggle and dark theme ---------- */
-.theme-toggle { position: fixed; top: 0.8rem; right: 0.9rem; z-index: 20; padding: 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 500 0.8rem var(--head); cursor: pointer; }
-.theme-toggle:hover { background: var(--hover); }
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0F1520; --ink: #E3E9F2; --muted: #9AA7BA; --rule: #2A3547;
-  --soft: #1A2332; --panel: #131B28; --hover: #1F2A3B; --link: #8EB1FF;
-  --code-bg: #0B1220; --code-ink: #DCE6F5; --code-line: #26344D;
-  --t-com: #7C8DA8; --t-kw: #8EB1FF; --t-str: #8EE0B0; --t-num: #F2B66B; --t-fn: #D5B0FF; --t-op: #9FB0C8; --t-bi: #6FD3E6;
-}
-html[data-theme="dark"] .theory blockquote.def { background: #172344; }
-html[data-theme="dark"] .theory blockquote.result { background: #3A2F12; }
-html[data-theme="dark"] .theory blockquote.result > p:first-child strong:first-child { color: #F2B66B; }
-html[data-theme="dark"] .theory blockquote.example { background: #123330; }
-html[data-theme="dark"] .theory blockquote.example > p:first-child strong:first-child { color: #6FD3C0; }
-html[data-theme="dark"] .theory blockquote.warn { background: #3C1B18; }
-html[data-theme="dark"] .theory blockquote.warn > p:first-child strong:first-child { color: #F08A7E; }
-html[data-theme="dark"] .codepage .result-box { background: #3A2F12; }
-html[data-theme="dark"] .qa { background: var(--soft); }
-html[data-theme="dark"] .bench { background: #0A1220; border-left: 1px solid #1E2E49; border-right: 1px solid #1E2E49; border-bottom: 1px solid #1E2E49; }
-html[data-theme="dark"] .pdf-viewer { border-color: var(--rule); background: var(--soft); }
-html[data-theme="dark"] .pdf-actions a { background: var(--soft); border-color: var(--rule); }
-html[data-theme="dark"] .pdf-actions a:hover { background: var(--hover); }
-html[data-theme="dark"] .pdf-note { color: var(--muted); }
-html[data-theme="dark"] figure img { background: #fff; }
-@media (max-width: 52rem) { .theme-toggle { top: 0.5rem; right: 0.5rem; } }
