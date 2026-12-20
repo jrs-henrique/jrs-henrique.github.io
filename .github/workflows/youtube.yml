@@ -1,0 +1,36 @@
+name: Update YouTube videos
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the channel feed
+        run: |
+          curl -fsSL "https://www.youtube.com/feeds/videos.xml?channel_id=UCWhfKav1pREkeWRj4OjHPpA" -o feed.xml
+          python3 - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          out = ""
+          for e in ET.parse("feed.xml").getroot().findall("a:entry", ns)[:9]:
+              out += "- id: " + e.find("yt:videoId", ns).text + "\n"
+              out += "  title: " + json.dumps(e.find("a:title", ns).text, ensure_ascii=False) + "\n"
+          open("_data/videos.yml", "w").write(out or "[]\n")
+          PY
+          rm feed.xml
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add _data/videos.yml
+          git diff --cached --quiet || (git commit -m "Update videos" && git push)
+          

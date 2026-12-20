@@ -1,0 +1,8 @@
+{%- assign vids = site.data.videos -%}
+{%- if vids and vids.size > 0 -%}
+<ul class="videos">
+{%- for v in vids limit: 6 %}
+<li><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>{{ v.title | escape }}</span></a></li>
+{%- endfor %}
+</ul>
+{%- endif -%}
