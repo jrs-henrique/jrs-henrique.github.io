@@ -16,6 +16,6 @@ order: 103
 3. A Course in Calculus, H. L. Guidorizzi
 4. Calculus with Analytic Geometry, G. F. Simmons
 
-## Notes
+## Exercise series
 
-What the course covered, what I found hard, what I would revisit.
+My solutions to the weekly exercise series, typeset in LaTeX and translated into English. Each series has its own page, listed below.
