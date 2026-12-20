@@ -224,3 +224,11 @@ p.file + div.highlighter-rouge pre.highlight { border-radius: 0 0 6px 6px; borde
 .codepage .result-box p { margin: 0.2rem 0; }
 .qa { margin: 1.4rem 0; padding: 0.2rem 1.1rem; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
 .qa h3 { margin-top: 1rem; }
+
+/* embedded PDF viewer */
+.pdf-viewer{border:1px solid #cfd6df;border-radius:8px;overflow:hidden;background:#e8ecf1;margin:1rem 0}
+.pdf-viewer iframe{display:block;width:100%;height:80vh;min-height:520px;border:0}
+.pdf-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.pdf-actions a{padding:.4rem .9rem;border:1px solid #cfd6df;border-radius:6px;text-decoration:none;background:#fff}
+.pdf-actions a:hover{background:#eef2f7}
+.pdf-note{font-size:.85rem;color:#667}
