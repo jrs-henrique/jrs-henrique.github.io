@@ -4,6 +4,20 @@ title: José Henrique
 description: "Engineering student between ITA and École polytechnique. Notes on physics and mathematics, projects in computer engineering, and what I read, learn and lift."
 ---
 
+## Curriculum vitae
+
+My CV, in one page. You can read it here, open it in a new tab or download it.
+
+<p>
+  <a href="{{ '/assets/cv/Jose-Henrique-CV.pdf' | relative_url }}" target="_blank" rel="noopener">Open in a new tab</a>
+  &nbsp;·&nbsp;
+  <a href="{{ '/assets/cv/Jose-Henrique-CV.pdf' | relative_url }}" download>Download (PDF)</a>
+</p>
+
+<div style="width:100%; border:1px solid #cfd6df; border-radius:8px; overflow:hidden;">
+  <iframe src="{{ '/assets/cv/Jose-Henrique-CV.pdf' | relative_url }}#view=FitH" title="CV of José Henrique" style="display:block; width:100%; height:85vh; min-height:640px; border:0;"></iframe>
+</div>
+
 ## Where it started
 
 I started studying for scientific olympiads in high school. Stephen Hawking's popular science books, *The Big Bang Theory* and the Marvel movies got me there: as a kid I wanted to be Iron Man or Spider-Man.
