@@ -6,7 +6,7 @@ description: "Engineering student between ITA and École polytechnique. Notes on
 
 ## Curriculum vitae
 
-Based in Paris. [LinkedIn](https://www.linkedin.com/in/jose-henrique9/) · [GitHub](https://github.com/jRonaldo9)
+Based in Paris. [LinkedIn](https://www.linkedin.com/in/jose-henrique9/) · [GitHub](https://github.com/jrs-henrique)
 
 ### Education
 
