@@ -77,3 +77,11 @@ html { scroll-padding-top: 4.5rem; }
 
 .hero-mark { width: 7rem; height: 7rem; overflow: visible; }
 .hero-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* centre the content in its column */
+.main > .article { margin-inline: auto; max-width: 52rem; }
+.main > .doc { margin-inline: auto; max-width: 68rem; }
+.topbar { padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 52rem) / 2)); }
+body.theory .topbar, body.code .topbar { padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 68rem) / 2)); }
+@media (max-width: 80rem) { body.theory .topbar, body.code .topbar { padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 52rem) / 2)); } .main > .doc { max-width: 52rem; } }
+@media (max-width: 52rem) { .topbar, body.theory .topbar, body.code .topbar { padding-left: clamp(1.25rem, 4vw, 3rem); } }
