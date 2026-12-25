@@ -24,12 +24,17 @@
   <script defer src="{{ '/assets/js/math.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/graph.js' | relative_url }}"></script>
 </head>
 <body class="{{ page.layout }}">
   <div class="shell">
     <nav class="side" aria-label="Site">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <p class="tagline">{{ site.tagline }}</p>
+      <div id="graph-box" class="graph-box" data-src="{{ '/assets/graph.json' | relative_url }}" data-current="{{ page.url }}">
+        <canvas></canvas>
+        <button type="button" class="graph-expand" title="Open the full graph" aria-label="Open the full graph">&#x2922;</button>
+      </div>
       {% include nav.html dir="" depth=0 %}
     </nav>
     <div class="resizer" title="Drag to resize, double-click to reset"></div>
