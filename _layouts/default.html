@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | strip_html | escape }}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F2740">
   <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
   <script>
     (function () {
@@ -19,12 +24,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ui.css' | relative_url }}">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="{{ '/assets/js/math.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/graph.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/ui.js' | relative_url }}" data-search="{{ '/assets/search.json' | relative_url }}"></script>
 </head>
 <body class="{{ page.layout }}">
   <div class="shell">
@@ -40,6 +47,7 @@
     <div class="resizer" title="Drag to resize, double-click to reset"></div>
     <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
     <main class="main">
+      {% include topbar.html %}
       {{ content }}
       <footer class="foot">© {{ site.time | date: "%Y" }} {{ site.title }}</footer>
     </main>

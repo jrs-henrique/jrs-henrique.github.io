@@ -1,0 +1,16 @@
+{%- assign parent = page.path | split: "/" | pop | pop | join: "/" -%}
+{%- if parent != "" -%}{%- assign parent = parent | append: "/" -%}{%- endif -%}
+{%- assign depth = page.path | split: "/" | size | minus: 2 -%}
+{%- if depth > 0 -%}
+{%- include kids.html dir=parent depth=depth -%}
+{%- assign idx = -1 -%}
+{%- for k in kids -%}{%- if k.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- if idx >= 0 and kids.size > 1 -%}
+{%- assign pi = idx | minus: 1 -%}
+{%- assign ni = idx | plus: 1 -%}
+<nav class="prevnext" aria-label="Neighbouring pages">
+  {%- if pi >= 0 -%}{%- assign pv = kids[pi] -%}<a class="pn-prev" href="{{ pv.url | relative_url }}"><small>Previous</small><span>{{ pv.title }}</span></a>{%- else -%}<span></span>{%- endif -%}
+  {%- if ni < kids.size -%}{%- assign nx = kids[ni] -%}<a class="pn-next" href="{{ nx.url | relative_url }}"><small>Next</small><span>{{ nx.title }}</span></a>{%- endif -%}
+</nav>
+{%- endif -%}
+{%- endif -%}

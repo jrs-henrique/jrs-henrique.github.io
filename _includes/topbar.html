@@ -1,0 +1,17 @@
+{%- assign u = page.url -%}
+<header class="topbar">
+  <button type="button" class="tb-menu" aria-label="Toggle the site tree" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <nav class="tb-links" aria-label="Main">
+    <a href="{{ '/' | relative_url }}"{% if u == "/" %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/academics/' | relative_url }}"{% if u contains "/academics/" %} aria-current="page"{% endif %}>Academics</a>
+    <a href="{{ '/hobbies/' | relative_url }}"{% if u contains "/hobbies/" %} aria-current="page"{% endif %}>Hobbies</a>
+    <a href="{{ '/#curriculum-vitae' | relative_url }}">CV</a>
+    <a href="{{ '/#youtube' | relative_url }}">YouTube</a>
+  </nav>
+  <button type="button" class="tb-search" aria-label="Search the site">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search</span><kbd>Ctrl K</kbd>
+  </button>
+</header>

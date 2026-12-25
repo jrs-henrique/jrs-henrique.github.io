@@ -1,0 +1,2 @@
+{%- assign wc = content | strip_html | number_of_words -%}
+{%- if wc > 350 -%}<span class="rt">{{ wc | divided_by: 210 | plus: 1 }} min read</span>{%- endif -%}

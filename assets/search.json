@@ -1,0 +1,9 @@
+---
+layout: null
+---
+[
+{%- assign ps = site.pages | where: "name", "index.md" -%}
+{%- for p in ps -%}
+{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"d":{{ p.description | default: "" | jsonify }},"x":{{ p.content | strip_html | strip_newlines | normalize_whitespace | truncate: 1400, "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

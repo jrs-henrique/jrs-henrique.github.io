@@ -1,0 +1,11 @@
+{%- assign rp = site.pages | where_exp: "p", "p.date and p.name == 'index.md'" | sort: "date" | reverse -%}
+{%- if rp.size > 0 -%}
+<section class="hc-group">
+  <h2>Recently added</h2>
+  <ul class="recent-list">
+  {%- for p in rp limit: 6 %}
+    <li><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

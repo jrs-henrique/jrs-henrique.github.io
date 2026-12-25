@@ -88,6 +88,7 @@
       this.w = r.width; this.h = r.height;
       this.c.width = Math.max(1, Math.round(r.width * dpr)); this.c.height = Math.max(1, Math.round(r.height * dpr));
       this.dpr = dpr;
+      if (!r.width || !r.height) { this.fitted = false; return; }
       if (!this.fitted) this.fit();
     };
     View.prototype.fit = function () {

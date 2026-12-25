@@ -1,0 +1,18 @@
+{%- assign tops = "academics,hobbies" | split: "," -%}
+{%- for top in tops -%}
+{%- assign tp = top | append: "/index.md" -%}
+{%- assign tpage = site.pages | where: "path", tp | first -%}
+<section class="hc-group">
+  <h2><a href="{{ tpage.url | relative_url }}">{{ tpage.title }}</a></h2>
+  {%- include kids.html dir=top depth=1 -%}
+  <div class="cards">
+  {%- for k in kids %}
+    <a class="card c{{ forloop.index0 | modulo: 4 }}" href="{{ k.url | relative_url }}">
+      <span class="card-ic">{{ k.title | slice: 0, 1 }}</span>
+      <strong>{{ k.title }}</strong>
+      {%- if k.description %}<span>{{ k.description }}</span>{% endif %}
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+{%- endfor -%}

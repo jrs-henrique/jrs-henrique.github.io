@@ -2,7 +2,20 @@
 layout: default
 ---
 <article class="article home">
-  <h1 class="home-title">{{ page.title }}</h1>
-  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true">JH</div>
+    <div>
+      <h1 class="home-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+      <p class="hero-btns">
+        <a class="btn" href="{{ '/academics/' | relative_url }}">Academics</a>
+        <a class="btn" href="{{ '/hobbies/' | relative_url }}">Hobbies</a>
+        <a class="btn ghost" href="#curriculum-vitae">CV</a>
+        <a class="btn ghost" href="#youtube">YouTube</a>
+      </p>
+    </div>
+  </section>
+  {% include homecards.html %}
+  {% include recent.html %}
   {{ content }}
 </article>
