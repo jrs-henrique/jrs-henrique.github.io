@@ -1,9 +1,17 @@
-{%- assign rp = site.pages | where_exp: "p", "p.date and p.name == 'index.md'" | sort: "date" | reverse -%}
-{%- if rp.size > 0 -%}
+{%- assign cand = site.pages | where: "name", "index.md" | where_exp: "p", "p.date" -%}
+{%- assign keys = "" | split: "" -%}
+{%- for p in cand -%}
+  {%- assign key = p.date | date: "%Y%m%d" | append: "~" | append: p.path -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+{%- if keys.size > 0 -%}
 <section class="hc-group">
   <h2>Recently added</h2>
   <ul class="recent-list">
-  {%- for p in rp limit: 6 %}
+  {%- for key in keys limit: 6 %}
+    {%- assign kpath = key | split: "~" | last -%}
+    {%- assign p = site.pages | where: "path", kpath | first %}
     <li><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
   {%- endfor %}
   </ul>
