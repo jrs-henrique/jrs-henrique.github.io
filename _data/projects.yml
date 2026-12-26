@@ -1,6 +1,6 @@
 # shown until the page gets the newest repositories from GitHub (assets/js/projects.js)
 - name: traduction-multilinguas
-  description: "Small site to fulfill my language learning ambition"
+  description: "Type one sentence and see it in 13 languages at once. Built to help me learn languages."
   url: https://jrs-henrique.github.io/traduction-multilinguas/
 - name: Cyber-sec-learning
   description: "Python"
