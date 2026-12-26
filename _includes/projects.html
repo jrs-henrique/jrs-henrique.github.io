@@ -1,0 +1,6 @@
+<ul class="videos projects" id="project-list">
+{%- for p in site.data.projects %}
+<li><a href="{{ p.url }}" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/jrs-henrique/{{ p.name }}/HEAD/preview.png" onerror="this.onerror=null;this.src='https://opengraph.githubassets.com/1/jrs-henrique/{{ p.name }}'" alt="" width="480" height="270"><span>{{ p.name | replace: "-", " " }}</span><small>{{ p.description | escape }}</small></a></li>
+{%- endfor %}
+</ul>
+<script defer src="{{ '/assets/js/projects.js' | relative_url }}"></script>

@@ -1,0 +1,10 @@
+# shown until the page gets the newest repositories from GitHub (assets/js/projects.js)
+- name: traduction-multilinguas
+  description: "Small site to fulfill my language learning ambition"
+  url: https://jrs-henrique.github.io/traduction-multilinguas/
+- name: Cyber-sec-learning
+  description: "Python"
+  url: https://github.com/jrs-henrique/Cyber-sec-learning
+- name: Primal-Dual-Langevin-Monte-Carlo
+  description: "Python"
+  url: https://github.com/jrs-henrique/Primal-Dual-Langevin-Monte-Carlo

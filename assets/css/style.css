@@ -147,6 +147,9 @@ th { font-weight: 600; border-bottom: 2px solid var(--ink); }
 .videos img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); border-radius: 4px; }
 .videos span { display: block; margin-top: 0.4rem; font: 600 0.95rem/1.3 var(--head); }
 .videos a:hover span { text-decoration: underline; }
+.article .projects { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.projects span::first-letter { text-transform: uppercase; }
+.projects small { display: block; margin-top: 0.2rem; opacity: 0.75; font: 400 0.85rem/1.4 var(--head); }
 
 .resizer { position: fixed; top: 0; bottom: 0; left: calc(var(--side-w) - 3px); width: 6px; cursor: col-resize; touch-action: none; z-index: 5; }
 .resizer:hover, .resizing .resizer { background: var(--mark); opacity: 0.6; }

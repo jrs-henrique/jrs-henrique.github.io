@@ -4,6 +4,12 @@ title: José Henrique
 description: "Engineering student between ITA and École polytechnique. Notes on physics and mathematics, projects in computer engineering, and what I read, learn and lift."
 ---
 
+## Projects
+
+My three newest projects on [GitHub](https://github.com/jrs-henrique).
+
+{% include projects.html %}
+
 ## Curriculum vitae
 
 Based in Paris. [LinkedIn](https://www.linkedin.com/in/jose-henrique9/) · [GitHub](https://github.com/jrs-henrique)
